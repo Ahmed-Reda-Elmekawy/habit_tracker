@@ -50,14 +50,14 @@ class _HabitTrackerScreenState extends State<HabitTrackerScreen> {
 	return Scaffold(
 	  appBar: AppBar(
 		backgroundColor: Colors.blue.shade700,
-		title: Text(
+		title: Row(children: [const Icon(Icons.task_alt, color: Colors.white, size: 28), const SizedBox(width: 8), Text(
 		  name.isNotEmpty ? name : 'Loading...',
 		  style: const TextStyle(
 			fontSize: 24,
 			color: Colors.white,
 			fontWeight: FontWeight.bold,
 		  ),
-		),
+		)]),
 		automaticallyImplyLeading: true,
 	  ),
 	  body: Column(
