@@ -66,7 +66,7 @@ class _HabitTrackerScreenState extends State<HabitTrackerScreen> {
   @override
   Widget build(BuildContext context) {
 	return Scaffold(
-		drawer: AppDrawer(name: name),
+		drawer: AppDrawer(name: name, onReturn: _loadUserData),
 	  appBar: AppBar(
 		backgroundColor: Colors.blue.shade700,
 		title: Row(children: [const Icon(Icons.task_alt, color: Colors.white, size: 28), const SizedBox(width: 8), Text(
