@@ -21,8 +21,8 @@ class HabitTrackerApp extends StatelessWidget {
       ),
       initialRoute: '/signup',
       routes: {
-        '/login': (context) => const LoginScreen(),
-        '/signup': (context) => const RegisterScreen(),
+        '/login': (context) => LoginScreen(),
+        '/signup': (context) => RegisterScreen(),
       },
     );
   }
