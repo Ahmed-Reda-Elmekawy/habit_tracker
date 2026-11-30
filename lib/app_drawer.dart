@@ -32,21 +32,25 @@ class AppDrawer extends StatelessWidget {
             ),
           ),
           const ListTile(
-            leading: Icon(Icons.settings),
-            title: Text('Settings'),
+            leading: Icon(Icons.tune),
+            title: Text('Configure'),
+          ),
+          const ListTile(
+            leading: Icon(Icons.person_outline),
+            title: Text('Personal Info'),
+          ),
+          const ListTile(
+            leading: Icon(Icons.bar_chart),
+            title: Text('Reports'),
           ),
           const ListTile(
             leading: Icon(Icons.notifications_none),
             title: Text('Notifications'),
           ),
-          const ListTile(
-            leading: Icon(Icons.info_outline),
-            title: Text('About'),
-          ),
           const Divider(),
           const ListTile(
             leading: Icon(Icons.logout),
-            title: Text('Sign out'),
+            title: Text('Sign Out'),
           ),
         ],
       ),
