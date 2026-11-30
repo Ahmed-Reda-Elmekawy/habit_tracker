@@ -1,153 +1,101 @@
 import 'package:flutter/material.dart';
-
-import 'register_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  _LoginScreenState createState() => _LoginScreenState();
+  State<LoginScreen> createState() => _LoginScreenState();
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final _usernameController = TextEditingController();
-  final _passwordController = TextEditingController();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+  String? error;
+  String? welcome;
 
-  // Default credentials
-  final String defaultUsername = 'testuser';
-  final String defaultPassword = 'password123';
+  bool validateForm() {
+    final email = emailController.text.trim();
+    if (email.isEmpty || passwordController.text.isEmpty) {
+      error = 'Email and password are required';
+      return false;
+    }
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
+      error = 'Enter a valid email address';
+      return false;
+    }
+    return true;
+  }
 
-  void _login() {
-	// The login logic goes here
-	print("login logic here");
+  Future<void> authenticateUser() async {
+    final prefs = await SharedPreferences.getInstance();
+    final savedEmail = prefs.getString('email');
+    final savedPassword = prefs.getString('password');
+    if (emailController.text.trim() == savedEmail &&
+        passwordController.text == savedPassword) {
+      error = null;
+      welcome = 'Welcome back, ${prefs.getString('username')}!';
+    } else {
+      welcome = null;
+      error = 'Invalid email or password';
+    }
+    if (mounted) setState(() {});
+  }
+
+  void handleLogin() {
+    if (validateForm()) {
+      authenticateUser();
+    } else {
+      welcome = null;
+      setState(() {});
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-	return Scaffold(
-	  body: Container(
-		decoration: BoxDecoration(
-		  gradient: LinearGradient(
-			colors: [Colors.blue.shade700, Colors.blue.shade900],
-			begin: Alignment.topCenter,
-			end: Alignment.bottomCenter,
-		  ),
-		),
-		child: Center(
-		  child: SingleChildScrollView(
-			padding: const EdgeInsets.all(24.0),
-			child: Column(
-			  mainAxisAlignment: MainAxisAlignment.center,
-			  children: [
-				const Text(
-				  'Habitt',
-				  style: TextStyle(
-					fontSize: 32,
-					fontWeight: FontWeight.bold,
-					color: Colors.white,
-				  ),
-				),
-				const SizedBox(height: 30),
-				Container(
-				  decoration: BoxDecoration(
-					color: Colors.white,
-					borderRadius: BorderRadius.circular(30),
-				  ),
-				  child: TextField(
-					controller: _usernameController,
-					decoration: InputDecoration(
-					  prefixIcon:
-						  Icon(Icons.email, color: Colors.blue.shade700),
-					  hintText: 'Enter Username',
-					  border: InputBorder.none,
-					  contentPadding: const EdgeInsets.symmetric(
-						  horizontal: 20, vertical: 15),
-					),
-				  ),
-				),
-				const SizedBox(height: 20),
-				Container(
-				  decoration: BoxDecoration(
-					color: Colors.white,
-					borderRadius: BorderRadius.circular(30),
-				  ),
-				  child: TextField(
-					controller: _passwordController,
-					obscureText: true,
-					decoration: InputDecoration(
-					  prefixIcon: Icon(Icons.lock, color: Colors.blue.shade700),
-					  hintText: 'Enter Password',
-					  border: InputBorder.none,
-					  contentPadding: const EdgeInsets.symmetric(
-						  horizontal: 20, vertical: 15),
-					),
-				  ),
-				),
-				const SizedBox(height: 20),
-				Align(
-				  alignment: Alignment.centerRight,
-				  child: TextButton(
-					onPressed: () {
-					  // Logic for forgot password can be added here
-					},
-					child: const Text(
-					  'Forgot password?',
-					  style: TextStyle(color: Colors.white),
-					),
-				  ),
-				),
-				const SizedBox(height: 20),
-				ElevatedButton(
-				  onPressed: _login,
-				  style: ElevatedButton.styleFrom(
-					backgroundColor: Colors.blue.shade600,
-					shape: RoundedRectangleBorder(
-					  borderRadius: BorderRadius.circular(30.0),
-					),
-					padding: const EdgeInsets.symmetric(
-						horizontal: 80, vertical: 15),
-				  ),
-				  child: const Text(
-					'Log in',
-					style: TextStyle(
-					  fontSize: 18,
-					  color: Colors.white,
-					  fontWeight: FontWeight.bold,
-					),
-				  ),
-				),
-				const SizedBox(height: 20),
-				const Text(
-				  'or',
-				  style: TextStyle(color: Colors.white70),
-				),
-				const SizedBox(height: 10),
-				OutlinedButton(
-				  onPressed: () {
-					Navigator.push(
-					  context,
-					  MaterialPageRoute(
-						  builder: (context) => const RegisterScreen()),
-					);
-				  },
-				  style: OutlinedButton.styleFrom(
-					side: const BorderSide(color: Colors.white),
-					shape: RoundedRectangleBorder(
-					  borderRadius: BorderRadius.circular(30.0),
-					),
-					padding: const EdgeInsets.symmetric(
-						horizontal: 70, vertical: 15),
-				  ),
-				  child: const Text(
-					'Sign up',
-					style: TextStyle(color: Colors.white, fontSize: 16),
-				  ),
-				),
-			  ],
-			),
-		  ),
-		),
-	  ),
-	);
+    return Scaffold(
+      appBar: AppBar(title: const Text('Habitt - Login')),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 400),
+            child: Column(
+              children: [
+                const Icon(Icons.check_circle_outline, size: 64, color: Colors.teal),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: emailController,
+                  keyboardType: TextInputType.emailAddress,
+                  decoration: const InputDecoration(labelText: 'Enter your email', border: OutlineInputBorder()),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: passwordController,
+                  obscureText: true,
+                  decoration: const InputDecoration(labelText: 'Enter your password', border: OutlineInputBorder()),
+                ),
+                if (error != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Text(error!, style: const TextStyle(color: Colors.red)),
+                  ),
+                if (welcome != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Text(welcome!, style: const TextStyle(color: Colors.green)),
+                  ),
+                const SizedBox(height: 20),
+                ElevatedButton(onPressed: handleLogin, child: const Text('Login')),
+                TextButton(
+                  onPressed: () => Navigator.pushNamed(context, '/signup'),
+                  child: const Text("Don't have an account? Sign Up"),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
