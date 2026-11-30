@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'detail_screen.dart';
+
 class AddHabitScreen extends StatefulWidget {
   const AddHabitScreen({super.key});
 
@@ -151,6 +153,20 @@ class _AddHabitScreenState extends State<AddHabitScreen> {
 					  backgroundColor: habitColor,
 					),
 					title: Text(habitName),
+					// Tapping a habit opens the detail screen and passes the item to it.
+					onTap: () {
+					  Navigator.push(
+						context,
+						MaterialPageRoute(
+						  builder: (context) => DetailScreen(
+							item: {
+							  'title': habitName,
+							  'description': 'Habit color code: ${entry.value}',
+							},
+						  ),
+						),
+					  );
+					},
 					trailing: IconButton(
 					  icon: Icon(Icons.delete, color: Colors.red),
 					  onPressed: () {
