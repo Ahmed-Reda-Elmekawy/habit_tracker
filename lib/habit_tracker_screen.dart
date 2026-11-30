@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'app_drawer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'add_habit_screen.dart';
@@ -65,6 +66,7 @@ class _HabitTrackerScreenState extends State<HabitTrackerScreen> {
   @override
   Widget build(BuildContext context) {
 	return Scaffold(
+		drawer: const AppDrawer(),
 	  appBar: AppBar(
 		backgroundColor: Colors.blue.shade700,
 		title: Row(children: [const Icon(Icons.task_alt, color: Colors.white, size: 28), const SizedBox(width: 8), Text(
